@@ -1,58 +1,316 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Resume Management & Processing System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based backend application for managing applicants, uploading resumes, extracting candidate information, and processing resumes asynchronously using Laravel Queues.
 
-## About Laravel
+The system provides RESTful APIs for applicant management, resume uploads, authentication, and automated resume data extraction.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **API Authentication:** Secure API authentication for accessing protected endpoints.
+- **Applicant Management:** Create, retrieve, and manage applicant information.
+- **Resume Upload:** Upload candidate resumes in supported document formats.
+- **Resume Parsing:** Extract candidate information from uploaded resumes.
+- **Data Extraction:** Identify important information such as:
+  - Candidate Name
+  - Email Address
+  - Phone Number
+  - Total Experience
+  - Current Designation
+  - Professional Summary
+  - Technical Skills
+- **Asynchronous Processing:** Process uploaded resumes in the background using Laravel Queue Jobs.
+- **Automatic Retry:** Retry failed resume processing jobs.
+- **Processing Status:** Track resume processing status, including pending, completed, and failed.
+- **Swagger API Documentation:** Interactive API documentation for testing and understanding endpoints.
+- **Validation:** Validate uploaded files and extracted candidate information.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Technologies Used
 
-## Learning Laravel
+| Technology | Purpose |
+|---|---|
+| PHP | Backend programming language |
+| Laravel | Backend framework |
+| MySQL | Database |
+| REST API | API communication |
+| Swagger / OpenAPI | API documentation |
+| Laravel Queues | Background job processing |
+| PHPWord | Document text extraction |
+| PDF Parser | PDF text extraction |
+| Composer | PHP dependency management |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Project Structure
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+ApplicantManagement/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── API/
+│   │
+│   ├── Jobs/
+│   │   └── ProcessResumeJob.php
+│   │
+│   ├── Models/
+│   │
+│   └── Services/
+│       └── ApplicantResumeParser.php
+│
+├── config/
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── routes/
+│   └── api.php
+│
+├── storage/
+│
+├── vendor/
+│
+├── .env.example
+├── composer.json
+└── README.md
 
-## Agentic Development
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Installation and Setup
 
-```bash
-composer require laravel/boost --dev
+### 1. Clone the Repository
 
-php artisan boost:install
-```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+git clone https://github.com/priyanshu-dev0225/ApplicantManagement.git
 
-## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Navigate into the project:
 
-## Code of Conduct
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+cd ApplicantManagement
 
-## Security Vulnerabilities
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2. Install Dependencies
+
+
+composer install
+
+
+### 3. Configure Environment
+
+Copy the example environment file:
+
+
+copy .env.example .env
+
+
+Generate the application key:
+
+
+php artisan key:generate
+
+
+### 4. Configure Database
+
+Update your `.env` file with your database credentials:
+
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=applicant_management
+DB_USERNAME=root
+DB_PASSWORD=
+
+
+Create the database in MySQL or phpMyAdmin.
+
+### 5. Run Database Migrations
+
+
+php artisan migrate
+
+
+### 6. Create Storage Link
+
+
+php artisan storage:link
+
+
+### 7. Configure Queue
+
+Set the queue connection in `.env`:
+
+
+QUEUE_CONNECTION=database
+
+
+If your Laravel installation does not already have a jobs table migration, generate it:
+
+
+php artisan make:queue-table
+
+
+Run migrations:
+
+
+php artisan migrate
+
+
+### 8. Start Laravel Server
+
+
+php artisan serve
+
+
+The application will be available at:
+
+
+http://127.0.0.1:8000
+
+
+## Background Job Processing
+
+The system uses Laravel Queues to process uploaded resumes asynchronously.
+
+When a resume is uploaded:
+
+1. The API receives the resume file.
+2. The resume is stored.
+3. A processing job is dispatched to the queue.
+4. The queue worker picks up the job.
+5. Resume text is extracted from the uploaded document.
+6. Candidate information and technical skills are identified.
+7. Extracted information is validated and saved.
+8. The resume processing status is updated.
+
+### Start Queue Worker
+
+Run the following command in a separate terminal:
+
+
+php artisan queue:work
+
+
+The queue worker must be running for background resume processing to execute.
+
+### Retry Failed Jobs
+
+
+php artisan queue:retry all
+
+
+View failed jobs:
+
+
+php artisan queue:failed
+
+
+## API Documentation (Swagger)
+
+The project uses Swagger through the L5-Swagger package to provide interactive API documentation.
+
+After starting the Laravel server, access:
+
+
+http://127.0.0.1:8000/api/documentation
+
+
+Swagger provides an interface to:
+
+- View available API endpoints.
+- Understand request parameters.
+- Check request and response structures.
+- Upload resume files.
+- Test API requests.
+- View API responses and status codes.
+
+## Resume Processing Workflow
+
+
+        Resume Upload
+              |
+              v
+       Store Resume File
+              |
+              v
+       Dispatch Queue Job
+              |
+              v
+       ProcessResumeJob
+              |
+              v
+       Extract Resume Text
+              |
+              v
+      ApplicantResumeParser
+              |
+              v
+      Extract Candidate Data
+              |
+              v
+       Validate Extracted Data
+              |
+              v
+       Save Applicant Details
+              |
+              v
+       Update Resume Status
+
+
+## Supported Resume Information
+
+The resume parser is designed to extract the following information:
+
+| Field | Description |
+|---|---|
+| Name | Candidate's full name |
+| Email | Candidate's email address |
+| Phone | Candidate's contact number |
+| Experience | Total professional experience |
+| Designation | Current job designation |
+| Summary | Professional summary |
+| Skills | Technical skills such as PHP, Laravel, JavaScript, Node.js, MySQL, etc. |
+
+Extraction accuracy depends on the structure, formatting, and text quality of the uploaded resume.
+
+## API Testing
+
+You can test the APIs using:
+
+- Swagger UI
+- Postman
+
+For protected endpoints, authenticate first and provide the required authentication token according to the API authentication configuration.
+
+For resume uploads, send the file using `multipart/form-data`.
+
+## Error Handling
+
+The application includes validation and error handling for:
+
+- Invalid resume formats.
+- Missing required fields.
+- Resume text extraction failures.
+- Invalid extracted candidate information.
+- Queue processing failures.
+- API authentication errors.
+
+Failed background jobs can be inspected using Laravel's failed jobs commands.
+
+## Future Improvements
+
+- Improve resume parsing accuracy.
+- Add advanced candidate search and filtering.
+- Add duplicate applicant detection.
+- Support additional resume formats.
+- Implement AI-powered resume analysis.
+- Add candidate ranking based on job requirements.
+
+## Author
+
+**Priyanshu**
+
+GitHub: https://github.com/priyanshu-dev0225
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is intended for learning, development, and demonstration purposes.
