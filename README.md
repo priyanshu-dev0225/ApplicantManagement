@@ -38,41 +38,6 @@ The system provides RESTful APIs for applicant management, resume uploads, authe
 | PDF Parser | PDF text extraction |
 | Composer | PHP dependency management |
 
-## Project Structure
-
-
-ApplicantManagement/
-│
-├── app/
-│   ├── Http/
-│   │   └── Controllers/
-│   │       └── API/
-│   │
-│   ├── Jobs/
-│   │   └── ProcessResumeJob.php
-│   │
-│   ├── Models/
-│   │
-│   └── Services/
-│       └── ApplicantResumeParser.php
-│
-├── config/
-│
-├── database/
-│   ├── migrations/
-│   └── seeders/
-│
-├── routes/
-│   └── api.php
-│
-├── storage/
-│
-├── vendor/
-│
-├── .env.example
-├── composer.json
-└── README.md
-
 
 ## Installation and Setup
 
