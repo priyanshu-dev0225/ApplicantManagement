@@ -7,10 +7,37 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use OpenApi\Attributes as OA;
+
 
 class AuthController extends Controller
 {
-    // Login API
+        // Login API
+
+        #[OA\Post(
+            path: '/api/login',
+            operationId: 'login',
+            tags: ['Authentication'],
+            summary: 'Admin Login',
+            requestBody: new OA\RequestBody(
+                required: true,
+                content: new OA\JsonContent(
+                    required: ['email', 'password'],
+                    properties: [
+                        new OA\Property(property: 'email', type: 'string', format: 'email', example: 'admin@example.com'),
+                        new OA\Property(property: 'password', type: 'string', format: 'password', example: 'password123'),
+                    ]
+                )
+            ),
+            responses: [
+                new OA\Response(response: 200, description: 'Login successful'),
+                new OA\Response(response: 401, description: 'Invalid email or password'),
+                new OA\Response(response: 403, description: 'User is not authorized'),
+                new OA\Response(response: 422, description: 'Validation error'),
+                new OA\Response(response: 429, description: 'Too many login attempts'),
+            ]
+        )]
+
     public function login(Request $request)
     {
         $validated = $request->validate([
@@ -48,6 +75,19 @@ class AuthController extends Controller
     }
 
     // Logout API
+
+    #[OA\Post(
+    path: '/api/logout',
+    operationId: 'logout',
+    tags: ['Authentication'],
+    summary: 'Admin Logout',
+    security: [['bearerAuth' => []]],
+    responses: [
+        new OA\Response(response: 200, description: 'Logout successful'),
+        new OA\Response(response: 401, description: 'Unauthenticated'),
+    ]
+    )]
+
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

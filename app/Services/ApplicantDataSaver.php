@@ -20,11 +20,11 @@ class ApplicantDataSaver
             'current_designation' => ['nullable', 'string', 'max:255'],
             'summary' => ['nullable', 'string'],
 
-           'skills' => ['present', 'array'],
+           'skills' => ['nullable', 'array'],
 
             'skills.*' => ['string', 'max:100'],
 
-          'experiences' => ['present', 'array'],
+          'experiences' => ['nullable', 'array'],
             'experiences.*.company_name' => ['required', 'string', 'max:255'],
             'experiences.*.designation' => ['nullable', 'string', 'max:255'],
             'experiences.*.start_date' => ['nullable', 'date_format:Y-m-d'],
@@ -32,7 +32,7 @@ class ApplicantDataSaver
             'experiences.*.is_current' => ['required', 'boolean'],
             'experiences.*.description' => ['nullable', 'string'],
 
-           'educations' => ['present', 'array'],
+           'educations' => ['nullable', 'array'],
             'educations.*.qualification' => ['required', 'string', 'max:255'],
             'educations.*.institution' => ['nullable', 'string', 'max:255'],
             'educations.*.specialization' => ['nullable', 'string', 'max:255'],
@@ -95,7 +95,7 @@ class ApplicantDataSaver
             $applicant->save();
 
             // Save skills without duplicate links.
-            foreach ($validated['skills'] as $skillName) {
+            foreach ($validated['skills'] ?? [] as $skillName) {
 
                 $skillName = trim($skillName);
 
@@ -121,7 +121,7 @@ class ApplicantDataSaver
             }
 
             // Save or update work experiences.
-            foreach ($validated['experiences'] as $experience) {
+            foreach ($validated['experiences'] ?? [] as $experience) {
 
                 $applicant->experiences()->updateOrCreate(
                     [
@@ -138,7 +138,7 @@ class ApplicantDataSaver
             }
 
             // Save or update education records.
-            foreach ($validated['educations'] as $education) {
+            foreach ($validated['educations'] ?? [] as $education) {
 
                 $applicant->educations()->updateOrCreate(
                     [
